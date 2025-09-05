@@ -1,4 +1,4 @@
-package ru.kata.spring.boot_security.demo.Entity;
+package ru.kata.spring.boot_security.demo.entity;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -152,6 +152,6 @@ public class User implements UserDetails {
 
     @Override
     public String toString () {
-        return "User - [ Name: " + name + ", Surname: " + surname + ", Age: " + age + ", Email: " + email + " ]";
+        return "User - [ID: " + id + ", Name: " + name + ", Surname: " + surname + ", Age: " + age + ", Email: " + email + " ]";
     }
 }
