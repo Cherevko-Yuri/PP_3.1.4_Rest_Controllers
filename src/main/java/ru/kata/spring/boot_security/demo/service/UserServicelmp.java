@@ -53,20 +53,20 @@ public class UserServicelmp implements UserService{
 
     @Override
     @Transactional
-    public void updateUser(int id,String name,String surname,int age,String email,String password, Set <String> roles) {
-        User existingUser = userDao.getUser(id);
-        if (password == null || password.isEmpty()) {
-            existingUser.setPassword(existingUser.getPassword());
-        } else if (!passwordEncoder.encode(password).equals(existingUser.getPassword())) {
-            existingUser.setPassword(passwordEncoder.encode(password));
+    public void updateUser(User user) {
+        User existingUser = userDao.getUser(user.getId());
+        if (user.getPassword() != null && !user.getPassword().isEmpty()) {
+            if (!passwordEncoder.matches(user.getPassword(), existingUser.getPassword())) {
+                existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
+            }
         }
-        if (roles == null || roles.isEmpty()) {
-            existingUser.setRoles(existingUser.getRoles());
+        if (user.getRoles() == null || user.getRoles().isEmpty()) {
+            existingUser.setRoles(user.getRoles());
         } else {
             Set<Role> managedRoles = new HashSet<>();
             Set<Role> usersRole = new HashSet<>();
-            for (String roleStr : roles) {
-                usersRole.add(roleRepository.findByName(roleStr));
+            for (Role roleStr : user.getRoles()) {
+                usersRole.add(roleRepository.findByName(roleStr.getName()));
             }
             for (Role role : usersRole) {
                 Role managedRole = roleRepository.findByName(role.getName());
@@ -76,10 +76,10 @@ public class UserServicelmp implements UserService{
             }
             existingUser.setRoles(managedRoles);
         }
-        if (name != null || !existingUser.getName().equals(name)) existingUser.setName(name);
-        if (surname != null || !existingUser.getSurname().equals(surname)) existingUser.setSurname(surname);
-        if (email != null || !existingUser.getEmail().equals(email)) existingUser.setEmail(email);
-        if (existingUser.getAge() != age) existingUser.setAge(age);
+        if (user.getName() != null || !existingUser.getName().equals(user.getName())) existingUser.setName(user.getName());
+        if (user.getSurname() != null || !existingUser.getSurname().equals(user.getSurname())) existingUser.setSurname(user.getSurname());
+        if (user.getEmail() != null || !existingUser.getEmail().equals(user.getEmail())) existingUser.setEmail(user.getEmail());
+        if (existingUser.getAge() != user.getAge()) existingUser.setAge(user.getAge());
         userDao.updateUser(existingUser);
     }
 

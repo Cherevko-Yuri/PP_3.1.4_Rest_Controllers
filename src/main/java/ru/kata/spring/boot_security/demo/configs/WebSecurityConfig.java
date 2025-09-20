@@ -25,12 +25,14 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
         this.userDetailsServicelmp = userDetailServicelmp;
     }
 
+
     @Override
     protected void configure(HttpSecurity http) throws Exception {
         http
                 .authorizeRequests()
                 .antMatchers("/", "/index").permitAll()
-                .antMatchers("/admin/**").hasRole("ADMIN")
+
+                .antMatchers("/admin/**" , "/api/**").hasRole("ADMIN")
                 .antMatchers("/user/**").hasAnyRole("USER", "ADMIN")
                 .anyRequest().authenticated()
                 .and()

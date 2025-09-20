@@ -4,7 +4,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
-public class outControllers {
+public class OutControllers {
     @GetMapping("/")
     public String login(){
         return "redirect:/login";
