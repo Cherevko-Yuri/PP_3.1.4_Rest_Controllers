@@ -17,7 +17,7 @@ public class AdminController {
     UserService userService;
 
     @Autowired
-    public void setUserServicelmp(UserService userService) {
+    public void setUserService(UserService userService) {
         this.userService = userService;
     }
 

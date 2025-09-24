@@ -10,19 +10,19 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
-import ru.kata.spring.boot_security.demo.service.UserDetailServicelmp;
+import ru.kata.spring.boot_security.demo.service.UserDetailServiceImp;
 
 @Configuration
 @EnableWebSecurity
 public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
     private final SuccessUserHandler successUserHandler;
-    private final UserDetailServicelmp userDetailsServicelmp;
+    private final UserDetailServiceImp userDetailsServiceImp;
 
     @Autowired
-    public WebSecurityConfig(SuccessUserHandler successUserHandler, UserDetailServicelmp userDetailServicelmp) {
+    public WebSecurityConfig(SuccessUserHandler successUserHandler, UserDetailServiceImp userDetailServicelmp) {
         this.successUserHandler = successUserHandler;
-        this.userDetailsServicelmp = userDetailServicelmp;
+        this.userDetailsServiceImp = userDetailServicelmp;
     }
 
 
@@ -59,7 +59,7 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
     public DaoAuthenticationProvider daoAuthenticationProvider() {
         DaoAuthenticationProvider authenticationProvider = new DaoAuthenticationProvider();
         authenticationProvider.setPasswordEncoder(passwordEncoder());
-        authenticationProvider.setUserDetailsService(userDetailsServicelmp);
+        authenticationProvider.setUserDetailsService(userDetailsServiceImp);
         return authenticationProvider;
     }
 }

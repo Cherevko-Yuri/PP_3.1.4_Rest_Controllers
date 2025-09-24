@@ -15,11 +15,11 @@ import java.util.Collection;
 import java.util.stream.Collectors;
 
 @Service
-public class UserDetailServicelmp implements UserDetailsService {
+public class UserDetailServiceImp implements UserDetailsService {
     private UserDao userDao;
 
     @Autowired
-    public UserDetailServicelmp(UserDao userDao) {
+    public UserDetailServiceImp(UserDao userDao) {
         this.userDao = userDao;
     }
 

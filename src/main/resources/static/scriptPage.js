@@ -9,6 +9,18 @@ function initializeApplication() {
     initModals();
     initFormHandlers();
     loadUsers();
+    const closeButtons = document.querySelectorAll('.btn-secondary');
+    closeButtons.forEach(button => {
+        button.addEventListener('click', function () {
+            const modal = this.closest('.modal');
+            if (modal) {
+                const bsModal = bootstrap.Modal.getInstance(modal);
+                if (bsModal) {
+                    bsModal.hide();
+                }
+            }
+        });
+    });
 }
 
 // модальные окна
